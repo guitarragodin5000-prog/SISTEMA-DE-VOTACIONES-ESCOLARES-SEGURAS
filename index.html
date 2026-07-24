@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consola Maestra de Resultados - I.S.T. Manuel Scorza Torre</title>
+    <style>
+        :root {
+            --inst-blue: #004785;
+            --inst-dark: #002e5c;
+            --inst-light-blue: #257bc4;
+            --text-dark: #333333;
+            --bg-gray: #f4f7f9;
+            --border-color: #dbe4ec;
+            --accent-orange: #ff6600;
+            --admin-purple: #4f46e5;
+            --admin-dark: #3730a3;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-gray);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: white;
+            border-bottom: 4px solid var(--inst-light-blue);
+            padding: 10px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .system-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .system-logo-img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+        }
+
+        .inst-title {
+            border-left: 2px solid var(--border-color);
+            padding-left: 15px;
+            color: var(--inst-blue);
+        }
+
+        .inst-title h1 {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .inst-title p {
+            font-size: 11px;
+            color: #666;
+        }
+
+        nav {
+            background-color: var(--inst-blue);
+            display: flex;
+            padding: 0 40px;
+        }
+
+        nav button {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 15px 20px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        nav button.active {
+            background-color: var(--inst-light-blue);
+        }
+
+        main {
+            flex: 1;
+            padding: 20px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-image: linear-gradient(rgba(244, 247, 249, 0.9), rgba(244, 247, 249, 0.9)), url('img/fachada.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .login-layout {
+            display: flex;
+            gap: 30px;
+            width: 100%;
+            max-width: 1000px;
+            align-items: stretch;
+            z-index: 5;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            flex: 1;
+            background: white;
+            padding: 30px;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-top: 4px solid var(--inst-light-blue);
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .info-card h3 {
+            color: var(--inst-blue);
+            font-size: 15px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid var(--bg-gray);
+            padding-bottom: 5px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .info-card p {
+            font-size: 13px;
+            line-height: 1.5;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 480px;
+            border-top: 4px solid var(--inst-blue);
+            text-align: center;
+            z-index: 5;
+        }
+
+        .container.wide {
+            max-width: 1200px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .login-specialty-logo {
+            width: 110px;
+            height: 110px;
+            object-fit: contain;
+            margin: 0 auto 15px auto;
+            display: block;
+        }
+
+        .enlaces-interes-box {
+            width: 100%;
+            max-width: 1000px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 4px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .enlaces-interes-box h4 {
+            color: var(--inst-blue);
+            font-size: 14px;
+            margin-bottom: 15px;
+            text-align: left;
+            border-left: 3px solid var(--accent-orange);
+            padding-left: 10px;
+            text-transform: uppercase;
+        }
+
+        .links-grid {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .link-item {
+            font-size: 13px;
+            font-weight: bold;
+            color: #444;
+            background: white;
+            padding: 8px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .actas-banner {
+            width: 100%;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 15px 25px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .actas-porcentaje {
+            text-align: center;
+        }
+
+        .actas-porcentaje .num {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--inst-blue);
+            line-height: 1;
+        }
+
+        .actas-porcentaje .lbl {
+            font-size: 11px;
+            font-weight: bold;
+            color: var(--inst-light-blue);
+            text-transform: uppercase;
+        }
+
+        .actas-detalles h2 {
+            font-size: 15px;
+            color: var(--inst-blue);
+            margin-bottom: 4px;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            width: 100%;
+            text-align: left;
+        }
+
+        @media (max-width: 800px) {
+            .admin-grid { grid-template-columns: 1fr; }
+            .login-layout { flex-direction: column; }
+        }
+
+        .admin-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .resultados-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 80px;
+            flex-wrap: wrap;
+            width: 100%;
+            padding: 40px 0;
+        }
+
+        .candidato-card {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            max-width: 450px;
+        }
+
+        .donut-chart-box {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: conic-gradient(var(--inst-blue) 0% 50%, #eef2f5 50% 100%);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .donut-chart-box::before {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background-color: white;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .avatar-card {
+            width: 106px;
+            height: 106px;
+            border-radius: 50%;
+            object-fit: cover;
+            z-index: 2;
+        }
+
+        .datos-candidato {
+            text-align: left;
+        }
+
+        .porcentaje-txt {
+            font-size: 44px;
+            font-weight: bold;
+            color: var(--inst-dark);
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .nombre-txt {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--inst-blue);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            color: #444;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        button.btn-submit {
+            background-color: var(--inst-blue);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-weight: bold;
+            border-radius: 4px;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        button.btn-submit:hover {
+            background-color: var(--inst-dark);
+        }
+
+        .btn-panel {
+            padding: 10px 15px;
+            font-size: 12px;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            color: white;
+            margin-right: 5px;
+            margin-top: 5px;
+        }
+
+        footer {
+            background-color: var(--inst-dark);
+            color: white;
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            border-top: 4px solid var(--accent-orange);
+        }
+
+        .footer-info-block {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="system-brand">
+            <img src="img/logo.jpg" alt="Logo Manuel Scorza Torre" class="system-logo-img">
+            <div class="inst-title">
+                <h1>I.S.T. MANUEL SCORZA TORRE</h1>
+                <p>Elección Estudiantil - Presentación de Resultados Oficiales</p>
+            </div>
+        </div>
+        <div style="font-size: 12px; font-weight: bold; color: var(--inst-blue);" id="estado-mesa">
+            MESA CERRADA - MODO CONFIGURACIÓN
+        </div>
+    </header>
+
+    <nav>
+        <button class="active" onclick="irALogin()" id="btn-nav-principal">Resumen General</button>
+        <button onclick="irAAdminDirecto()" style="margin-left: auto; background: var(--inst-dark);" id="btn-nav-admin">Cerrar Panel / Votar</button>
+    </nav>
+
+    <main id="fondo-principal">
+        <div id="wrapper-login-dinamico" class="login-layout">
+            <div class="info-card">
+                <div>
+                    <h3>Proceso Electoral Estudiantil</h3>
+                    <p>La participación democrática es un pilar fundamental en el I.S.T. Manuel Scorza Torre. A través de este proceso, los estudiantes de todas las especialidades técnicas eligen libremente a sus representantes, promoviendo una comunidad académica integrada, activa y con liderazgo.</p>
+                    
+                    <h3>Voto Transparente y Seguro</h3>
+                    <p>Este Sistema de Escrutinio Automatizado procesa y totaliza los votos de manera inmediata y auditable. Recuerde que el sufragio es un derecho y un deber cívico institucional; el voto es totalmente secreto, personal e intransferible.</p>
+
+                    <h3>Decisión Responsable</h3>
+                    <p>Elegir con responsabilidad a la fórmula presidencial estudiantil fortalece la gestión interna y coadyuva al desarrollo de competencias de organización que complementan la excelente formación tecnológica de nuestra institución.</p>
+                </div>
+                
+                <div style="background: #f8fafc; padding: 12px; border-radius:4px; border: 1px solid var(--border-color); font-size:11px;">
+                    <strong>Organiza:</strong> Oficina Institucional de Informática Electoral<br>
+                    <strong>Módulo Activo:</strong> Recepción y Validación Automatizada<br>
+                    <strong>Horario Oficial:</strong> 8:00 AM a 4:00 PM
+                </div>
+            </div>
+
+            <div id="vista-login" class="container">
+                <img src="img/logo.jpg" alt="Logo Institucional" class="login-specialty-logo">
+                <h2 style="font-size: 18px; color: var(--inst-blue); margin-bottom: 20px; border-bottom: 2px solid var(--bg-gray); padding-bottom: 10px;">
+                    Autenticación del Electorado
+                </h2>
+                <div class="form-group">
+                    <label>Tipo de Usuario</label>
+                    <select id="rol-usuario" onchange="cambiarCamposLogin()">
+                        <option value="alumno">Estudiante / Alumno</option>
+                        <option value="admin">Administrador del Sistema</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label id="label-identificador">Código de Matrícula / DNI</label>
+                    <input type="password" id="usuario-input" placeholder="Ingrese su código de alumno">
+                </div>
+                <button class="btn-submit" onclick="iniciarSesion()">Ingresar al Sistema</button>
+            </div>
+        </div>
+
+        <div id="seccion-enlaces" class="enlaces-interes-box">
+            <h4>Enlaces de Interés Institucional</h4>
+            <div class="links-grid">
+                <div class="link-item">💻 Microsoft 365</div>
+                <div class="link-item">📚 BiblioIdeas</div>
+                <div class="link-item">📝 Registra</div>
+                <div class="link-item">🔄 Conecta</div>
+                <div class="link-item">🎓 Titula</div>
+                <div class="link-item">🇵🇪 PeruEduca</div>
+                <div class="link-item">🏅 PRONABEC</div>
+            </div>
+        </div>
+
+        <div id="vista-config-admin" class="container wide hidden" style="background: transparent; box-shadow: none; border: none; padding: 0;">
+            <div class="admin-grid">
+                <div class="admin-card">
+                    <h2 style="font-size: 18px; color: var(--inst-blue); margin-bottom: 15px; border-bottom: 2px solid var(--bg-gray); padding-bottom: 5px;">
+                        Inscripción de Candidaturas
+                    </h2>
+                    <div class="form-group">
+                        <label>Nombre Completo del Candidato</label>
+                        <input type="text" id="admin-nombre" placeholder="Ej. Alexia Ramos Solís">
+                    </div>
+                    <div class="form-group">
+                        <label>Organización Estudiantil / Lista</label>
+                        <input type="text" id="admin-lista" placeholder="Ej. Renovación Universitaria">
+                    </div>
+                    <div class="form-group">
+                        <label>URL o Ruta de Foto</label>
+                        <input type="text" id="admin-foto" placeholder="Ej: img/candidato1.jpg">
+                    </div>
+                    <button class="btn-submit" onclick="registrarNuevoCandidato()" style="background-color: var(--inst-light-blue);">
+                        + Añadir Opción a la Cédula
+                    </button>
+                </div>
+
+                <div class="admin-card" style="border-top: 4px solid var(--admin-purple);">
+                    <h2 style="font-size: 18px; color: var(--admin-purple); margin-bottom: 15px; border-bottom: 2px solid var(--bg-gray); padding-bottom: 5px;">
+                        Control del Administrador
+                    </h2>
+                    <p style="font-size: 13px; color: #555; margin-bottom: 15px;">Candidatos en Cédula: <strong id="contador-cand">0</strong></p>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <label>Acciones de Simulación Avanzada:</label>
+                        <button class="btn-panel" style="background-color: #10b981;" onclick="simularVotosMasivos()">⚡ Generar 100 Votos Aleatorios</button>
+                        <button class="btn-panel" style="background-color: #f59e0b;" onclick="verResultadosDirecto()">📊 Ver Gráficos en Vivo</button>
+                        <button class="btn-panel" style="background-color: #ef4444;" onclick="reiniciarSistemaCompleto()">🗑️ Reiniciar Todo</button>
+                    </div>
+
+                    <hr style="border:0; border-top:1px solid var(--border-color); margin:15px 0;">
+                    
+                    <button class="btn-submit" onclick="finalizarConfiguracionAdmin()" style="background: var(--admin-purple);">
+                        Bloquear Servidor y Abrir Sufragio
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="vista-dashboard-resultados" class="container wide hidden" style="background: transparent; box-shadow: none; border: none; padding: 0;">
+            <div class="actas-banner">
+                <div class="actas-porcentaje">
+                    <div class="num">100%</div>
+                    <div class="lbl">Actas Procesadas</div>
+                </div>
+                <div class="actas-detalles">
+                    <h2>Elección Estudiantil de Fórmula Presidencial</h2>
+                    <p>Total de Electores Hábiles en la Urna: <span id="total-actas-txt">0</span> | Datos En Tiempo Real</p>
+                </div>
+                <button onclick="irALogin()" class="btn-panel" style="background: var(--inst-blue); margin-left: auto; padding: 12px 20px;">Volver al Inicio</button>
+            </div>
+            <div id="resultados-dinamicos" class="resultados-container"></div>
+        </div>
+
+        <div id="vista-votacion" class="container wide hidden">
+            <h2 style="font-size: 20px; color: var(--inst-blue); margin-bottom: 10px; text-align: center;">Cédula Oficial de Votación</h2>
+            <p style="font-size: 13px; text-align: center; color: #666; margin-bottom: 30px;">Seleccione la agrupación de su preferencia para emitir el voto.</p>
+            <div id="contenedor-candidatos-cedula" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;"></div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-info-block">
+            <strong>Instituto de Educación Superior Tecnológico Público Manuel Scorza Torre</strong>
+            <span>Av. Universitaria N° 258 - Acobamba</span>
+        </div>
+        <div style="text-align: right;">
+            © 2026 Sistema de Escrutinio Automatizado de Actas<br>
+            <span style="color: #ccc; font-size: 11px;">Atención de 8:00 AM - 4:00 PM</span>
+        </div>
+    </footer>
+
+    <script>
+        let usuariosQueYaVotaron = new Set();
+        let usuarioActual = "";
+        let mesaAbierta = false;
+        let listaCandidatos = [];
+        let totalSimulado = 0;
+
+        function cambiarCamposLogin() {
+            const rol = document.getElementById("rol-usuario").value;
+            const label = document.getElementById("label-identificador");
+            const input = document.getElementById("usuario-input");
+            
+            if (rol === "admin") {
+                label.innerText = "Clave Maestra de Seguridad";
+                input.type = "password";
+                input.placeholder = "Ingrese clave de privilegios";
+            } else {
+                label.innerText = "Código de Matrícula / DNI";
+                input.type = "text";
+                input.placeholder = "Ingrese su código de alumno";
+            }
+        }
+
+        function irAAdminDirecto() {
+            ocultarTodasLasVistas();
+            document.getElementById("vista-config-admin").classList.remove("hidden");
+        }
+
+        function iniciarSesion() {
+            const rol = document.getElementById("rol-usuario").value;
+            const inputVal = document.getElementById("usuario-input").value.trim();
+
+            if (!inputVal) {
+                alert("Por favor ingrese los datos solicitados.");
+                return;
+            }
+
+            if (rol === "admin") {
+                if (inputVal === "paparazzi4444") {
+                    irAAdminDirecto();
+                } else {
+                    alert("Clave incorrecta.");
+                }
+            } else {
+                if (!mesaAbierta) {
+                    alert("La mesa aún no está abierta por el Administrador.");
+                    return;
+                }
+                if (usuariosQueYaVotaron.has(inputVal)) {
+                    alert("Acceso Denegado: Este DNI/Código ya registra sufragio.");
+                    return;
+                }
+                usuarioActual = inputVal;
+                ocultarTodasLasVistas();
+                document.getElementById("vista-votacion").classList.remove("hidden");
+                generarCedulaVotacion();
+            }
+        }
+
+        function registrarNuevoCandidato() {
+            const nombre = document.getElementById("admin-nombre").value.trim();
+            const lista = document.getElementById("admin-lista").value.trim();
+            let foto = document.getElementById("admin-foto").value.trim();
+
+            if (!nombre || !lista) {
+                alert("Rellene los campos obligatorios.");
+                return;
+            }
+
+            if (!foto) {
+                foto = "img/logo.jpg";
+            }
+
+            listaCandidatos.push({
+                id: listaCandidatos.length + 1,
+                nombre: nombre,
+                lista: lista,
+                foto: foto,
+                votos: 0
+            });
+
+            document.getElementById("admin-nombre").value = "";
+            document.getElementById("admin-lista").value = "";
+            document.getElementById("admin-foto").value = "";
+            document.getElementById("contador-cand").innerText = listaCandidatos.length;
+        }
+
+        function simularVotosMasivos() {
+            if (listaCandidatos.length === 0) {
+                alert("Primero debes registrar candidatos para poder enviarles votos simulados.");
+                return;
+            }
+            for (let i = 0; i < 100; i++) {
+                let indiceAleatorio = Math.floor(Math.random() * listaCandidatos.length);
+                listaCandidatos[indiceAleatorio].votos++;
+                totalSimulado++;
+            }
+            alert("¡Se han inyectado 100 votos aleatorios exitosamente!");
+            actualizarResultados();
+        }
+
+        function verResultadosDirecto() {
+            if (listaCandidatos.length === 0) {
+                alert("No hay datos que mostrar. Registre candidatos primero.");
+                return;
+            }
+            actualizarResultados();
+            ocultarTodasLasVistas();
+            document.getElementById("vista-dashboard-resultados").classList.remove("hidden");
+        }
+
+        function reiniciarSistemaCompleto() {
+            if(confirm("¿Estás seguro de que deseas limpiar la base de datos? Se borrarán todos los candidatos y votos.")) {
+                listaCandidatos = [];
+                usuariosQueYaVotaron.clear();
+                totalSimulado = 0;
+                mesaAbierta = false;
+                document.getElementById("contador-cand").innerText = "0";
+                document.getElementById("estado-mesa").innerText = "MESA CERRADA - MODO CONFIGURACIÓN";
+                alert("Sistema restablecido de fábrica.");
+            }
+        }
+
+        function finalizarConfiguracionAdmin() {
+            if (listaCandidatos.length === 0) {
+                alert("Agregue al menos un candidato.");
+                return;
+            }
+            mesaAbierta = true;
+            document.getElementById("estado-mesa").innerText = "MESA ABIERTA - RECEPCIÓN DE VOTOS EN VIVO";
+            irALogin();
+        }
+
+        function generarCedulaVotacion() {
+            const contenedor = document.getElementById("contenedor-candidatos-cedula");
+            contenedor.innerHTML = "";
+
+            listaCandidatos.forEach(cand => {
+                const item = document.createElement("div");
+                item.style = "background: #fdfdfd; border: 2px solid var(--border-color); padding: 20px; text-align: center; border-radius: 4px;";
+                item.innerHTML = `
+                    <img src="${cand.foto}" style="width:90px; height:90px; border-radius:50%; object-fit:cover; margin-bottom:10px;">
+                    <h3 style="font-size:16px; color:var(--inst-blue);">${cand.nombre}</h3>
+                    <p style="font-size:12px; font-weight:bold; color:#777; margin-bottom:15px;">${cand.lista}</p>
+                    <button class="btn-submit" onclick="votarPor(${cand.id})">Marcar Opción</button>
+                `;
+                contenedor.appendChild(item);
+            });
+        }
+
+        function votarPor(id) {
+            const cand = listaCandidatos.find(c => c.id === id);
+            if (cand) cand.votos++;
+            
+            usuariosQueYaVotaron.add(usuarioActual);
+            alert("¡Su votación se ha efectuado satisfactoriamente!");
+            
+            actualizarResultados();
+            ocultarTodasLasVistas();
+            document.getElementById("vista-dashboard-resultados").classList.remove("hidden");
+            
+            setTimeout(() => {
+                if (!document.getElementById("vista-dashboard-resultados").classList.contains("hidden")) {
+                    irALogin();
+                }
+            }, 5000);
+        }
+
+        function actualizarResultados() {
+            const contenedor = document.getElementById("resultados-dinamicos");
+            let totalVotos = usuariosQueYaVotaron.size + totalSimulado;
+            document.getElementById("total-actas-txt").innerText = totalVotos;
+            contenedor.innerHTML = "";
+
+            listaCandidatos.forEach((cand, index) => {
+                let porcentaje = totalVotos > 0 ? ((cand.votos / totalVotos) * 100).toFixed(3) : "0.000";
+                let anguloPorcentaje = totalVotos > 0 ? (cand.votos / totalVotos) * 360 : 0;
+                let colorDona = index % 2 === 0 ? "var(--inst-blue)" : "var(--inst-light-blue)";
+
+                const card = document.createElement("div");
+                card.className = "candidato-card";
+                card.innerHTML = `
+                    <div class="donut-chart-box" style="background: conic-gradient(${colorDona} 0deg ${anguloPorcentaje}deg, #eef2f5 ${anguloPorcentaje}deg 360deg)">
+                        <img src="${cand.foto}" class="avatar-card" alt="Foto">
+                    </div>
+                    <div class="datos-candidato">
+                        <div class="porcentaje-txt">${porcentaje} %</div>
+                        <div class="nombre-txt">${cand.nombre}</div>
+                        <div style="font-size:12px; font-weight:bold; color:#555; margin-bottom:5px;">${cand.lista}</div>
+                        <div style="font-size:13px; color:#444; font-weight:bold;">${cand.votos.toLocaleString()} votos</div>
+                    </div>
+                `;
+                contenedor.appendChild(card);
+            });
+        }
+
+        function irALogin() {
+            ocultarTodasLasVistas();
+            document.getElementById("usuario-input").value = "";
+            document.getElementById("wrapper-login-dinamico").classList.remove("hidden");
+            document.getElementById("seccion-enlaces").classList.remove("hidden");
+        }
+
+        function ocultarTodasLasVistas() {
+            document.getElementById("wrapper-login-dinamico").classList.add("hidden");
+            document.getElementById("seccion-enlaces").classList.add("hidden");
+            document.getElementById("vista-config-admin").classList.add("hidden");
+            document.getElementById("vista-dashboard-resultados").classList.add("hidden");
+            document.getElementById("vista-votacion").classList.add("hidden");
+        }
+    </script>
+</body>
+</html>
